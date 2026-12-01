@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pi-agent 测试台</title>
+    <!-- 内联空 favicon，避免浏览器请求 /favicon.ico 产生 404 -->
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <!-- 左：会话管理 -->
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <div>
+            <h1>pi-agent 测试台</h1>
+            <p class="subtitle">聊天 · 会话 · 可观测</p>
+          </div>
+          <button id="new-session" class="btn-primary" type="button" title="新建会话">+ 新会话</button>
+        </div>
+        <ul id="session-list" class="session-list"></ul>
+      </aside>
+
+      <!-- 中：聊天 -->
+      <main class="chat">
+        <header class="chat-head">
+          <span id="session-title">加载中…</span>
+          <span id="model-badge" class="badge">-</span>
+        </header>
+        <div id="messages" class="messages"></div>
+        <form id="chat-form" class="composer">
+          <textarea id="chat-input" rows="2" placeholder="输入消息，Enter 发送，Shift + Enter 换行"></textarea>
+          <button type="submit" id="send-btn" class="btn-primary">发送</button>
+        </form>
+      </main>
+
+      <!-- 右：消息观测 -->
+      <aside class="inspector">
+        <header class="inspector-head">
+          <span>消息观测</span>
+          <span class="muted" id="message-count"></span>
+        </header>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

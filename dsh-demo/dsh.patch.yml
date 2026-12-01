@@ -1,0 +1,21 @@
+# dsh-demo 的模型路由覆盖：把 OpenAI 兼容网关注册为 pi-ai 提供方。
+# 该文件通过 `dsh --profile headless --patch ./dsh.patch.yml` 叠加到官方 headless 配置上。
+- id: llm-pi-ai
+  config:
+    providers:
+      uino:
+        displayName: UINO Gateway
+        apiKeyEnv: OPENAI_API_KEY
+        api: openai-completions
+        baseURL: !!js process.env.OPENAI_BASE_URL
+        models:
+          - id: !!js process.env.OPENAI_MODEL ?? 'deepseek-flash'
+            name: !!js process.env.OPENAI_MODEL ?? 'deepseek-flash'
+            contextWindow: 128000
+            maxTokens: 8192
+
+# 让 headless 默认使用上面注册的 uino 路由。
+- id: agent-default-model
+  config:
+    provider: uino
+    model: !!js process.env.OPENAI_MODEL ?? 'deepseek-flash'
