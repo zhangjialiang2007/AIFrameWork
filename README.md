@@ -1,6 +1,6 @@
 # AIFrameWork
 
-本工程用于集中存放各类 AI 框架 / Agent SDK 的示例项目。每个子目录都是一个可独立运行的最小示例，包含自己的依赖清单、`tsconfig.json` 和环境变量配置。
+本工程用于集中存放各类 AI 框架 / Agent SDK 的示例项目。每个子目录都是一个可独立运行的最小示例，包含自己的说明、依赖/环境配置和密钥模板。
 
 ## 项目一览
 
@@ -8,10 +8,14 @@
 | --- | --- | --- | --- |
 | `dsh-demo/` | `@deepseek-ai/dsh`（DeepSeek CLI） | `npm run dev` | 以 headless 模式调用官方 CLI，通过 `dsh.patch.yml` 接入 OpenAI 兼容网关，并解析 NDJSON 事件流 |
 | `pi-demo/` | `@earendil-works/pi-agent-core` / `pi-ai` | `npm run dev`、`npm run server` | 演示模型配置、自定义工具（`echo`）与工具调用链路；Web 版提供会话管理、SSE 流式输出与消息观测 |
+| `autogpt-platform-demo/` | AutoGPT Platform（官方自托管平台） | `docker run ...`（见目录 README） | 单容器启动、健康检查、模型网关配置与示例任务；默认只绑定本机 |
+| `autogpt-forge-demo/` | AutoGPT Classic/Forge（Python Agent 框架） | `poetry run python -m demo_agent` | 自定义 Forge 组件与 Agent，演示 `echo` 工具调用；Classic 已不受官方支持，仅限本地实验 |
 
 ## 环境要求
 
 - Node.js 与 npm（建议 Node 20 LTS 及以上）
+- Docker（仅 `autogpt-platform-demo`，官方建议至少 8 GB 内存）
+- Python 3.12+ 与 Poetry（仅 `autogpt-forge-demo`）
 - 可访问的 OpenAI 兼容模型网关（如官方 OpenAI、DeepSeek、Ollama、OneAPI 等）
 - `dsh-demo` 额外要求全局安装 DSH CLI：
 
@@ -21,7 +25,7 @@
 
 ## 配置
 
-两个示例均从各自项目根目录的 `.env` 读取配置。请在对应目录中新建 `.env`：
+Node/TS 示例从各自项目根目录的 `.env` 读取配置；AutoGPT 示例提供各自的 `.env.example` 模板。请在对应目录新建 `.env`：
 
 ```dotenv
 OPENAI_BASE_URL=https://your-gateway.example.com/v1
@@ -34,7 +38,8 @@ OPENAI_MODEL=your-model-name
 | `OPENAI_BASE_URL` | OpenAI 兼容接口的 Base URL | `dsh-demo` 通过 `dsh.patch.yml` 注入；`pi-demo` 直接构造 Provider |
 | `OPENAI_API_KEY` | 网关 API Key | 禁止提交到 Git |
 | `OPENAI_MODEL` | 模型名称 | `dsh-demo` 默认 `deepseek-flash`；`pi-demo` 默认 `gpt-4o-mini` |
-| `PORT` | Web 服务端口 | 仅 `pi-demo`，默认 `3100` |
+| `PORT` | Web 服务端口 | `pi-demo` 默认 `3100`；`autogpt-forge-demo` 默认 `8000` |
+| `AUTOGPT_PUBLIC_URL` | Platform 访问地址 | 仅 `autogpt-platform-demo`，需与浏览器地址一致 |
 
 > `.env`、日志、依赖目录和运行时会话数据已在各项目的 `.gitignore` 中排除，请勿手动提交密钥或运行数据。
 
@@ -71,6 +76,27 @@ Web 版能力：
 - 基于 SSE 的流式快照推送，前端可观察 `system` / `user` / `assistant` / `toolResult` 消息
 - 页面顶部展示当前 Provider、模型与 Base URL
 
+### autogpt-platform-demo
+
+```powershell
+cd autogpt-platform-demo
+# 按目录 README 中的 docker run 命令启动（默认仅绑定 127.0.0.1:3000）
+docker inspect --format '{{.State.Health.Status}}' autogpt
+# 浏览器访问 http://localhost:3000
+```
+
+详细步骤与安全边界见 `autogpt-platform-demo/README.md`。
+
+### autogpt-forge-demo
+
+```powershell
+cd autogpt-forge-demo
+# 先按目录 README 准备官方 Classic 环境，再设置 PYTHONPATH
+poetry run python -m demo_agent
+```
+
+该示例基于不再受官方支持的 AutoGPT Classic，仅限本地实验；详见 `autogpt-forge-demo/README.md`。
+
 ## 目录结构
 
 ```text
@@ -79,22 +105,31 @@ AIFrameWork/
 │   ├── dsh.patch.yml      # DSH headless 配置覆盖（模型路由）
 │   ├── src/index.ts       # 启动 CLI、解析 NDJSON 事件
 │   └── ReadMe.md          # DSH CLI 补充安装说明
-└── pi-demo/
-    ├── src/
-    │   ├── agent.ts       # 模型 Provider、echo 工具、Agent 工厂
-    │   ├── index.ts       # CLI 入口
-    │   └── server.ts      # Express Web 服务与 SSE 推送
-    ├── public/            # 聊天页面与观测面板
-    └── data/sessions/     # 运行时生成的会话 JSON（已忽略）
+├── pi-demo/
+│   ├── src/
+│   │   ├── agent.ts       # 模型 Provider、echo 工具、Agent 工厂
+│   │   ├── index.ts       # CLI 入口
+│   │   └── server.ts      # Express Web 服务与 SSE 推送
+│   ├── public/            # 聊天页面与观测面板
+│   └── data/sessions/     # 运行时生成的会话 JSON（已忽略）
+├── autogpt-platform-demo/
+│   ├── README.md          # 单容器启动、模型配置、示例任务与安全边界
+│   ├── .env.example       # 占位符配置模板
+│   └── .gitignore         # 忽略 .env、日志、容器数据目录
+└── autogpt-forge-demo/
+    ├── README.md          # Classic 风险提示、环境准备与运行说明
+    ├── .env.example       # 官方 Classic 字段占位模板
+    ├── .gitignore         # 忽略 .env、Python 缓存与运行产物
+    └── demo_agent/        # 自定义 Forge Agent 与 echo 组件
 ```
 
 ## Git 提交说明
 
-- 两个子项目均各自维护 `.gitignore`，已忽略 `node_modules/`、`.env*`、`*.log` 及运行时产物。
-- 新增示例时，请参照现有子项目：在项目根目录添加 `package.json`、`tsconfig.json`、`.gitignore` 和 `.env.example`（如需）。
+- 各子项目均各自维护 `.gitignore`，已忽略 `node_modules/`、`.env*`、`*.log`、Python 缓存及运行时产物。
+- 新增示例时，请参照现有子项目：在项目根目录添加说明、`.gitignore` 和 `.env.example`（如需）。
 - 首次提交前建议执行：
 
   ```bash
   git status --short
-  git check-ignore -v dsh-demo/.env pi-demo/.env pi-demo/server.out.log pi-demo/.playwright-cli/console-2026-11-24T08-07-47-034Z.log
+  git check-ignore -v dsh-demo/.env pi-demo/.env pi-demo/server.out.log pi-demo/.playwright-cli/console-2026-11-24T08-07-47-034Z.log autogpt-platform-demo/.env autogpt-forge-demo/.env
   ```
