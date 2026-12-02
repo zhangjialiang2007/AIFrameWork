@@ -1,7 +1,6 @@
 # 本地环境变量（含密钥，禁止提交）
 .env
 .env.*
-!.env.example
 
 # Python 缓存与虚拟环境
 __pycache__/

@@ -45,11 +45,11 @@
 
 ### Requirement: 配置模板安全
 
-示例 SHALL 提供不含真实值的 `.env.example`，覆盖 `OPENAI_API_KEY` 以及可选 LLM / 搜索服务配置；忽略规则 SHALL 覆盖真实 `.env`、Python 缓存、虚拟环境、日志和运行时产物。
+示例 SHALL 提供不含真实值的本地 `.env`，覆盖 `OPENAI_API_KEY` 以及可选 LLM / 搜索服务配置；忽略规则 SHALL 覆盖 `.env`、Python 缓存、虚拟环境、日志和运行时产物。
 
 #### Scenario: 使用模板配置密钥
 
-- **WHEN** 用户复制 `.env.example` 为 `.env` 并填写本地密钥
+- **WHEN** 用户编辑本地 `.env` 并填写本地密钥
 - **THEN** 模板字段与官方 Classic 配置一致，且真实 `.env` 不会进入 Git 待提交清单
 
 ### Requirement: Classic 风险提示不可省略

@@ -36,10 +36,10 @@ poetry install
 
 ## 配置
 
-复制本示例的占位符模板为本目录 `.env`：
+编辑本目录的 `.env` 填写真实值（该文件已被 Git 忽略）；若文件不存在，按下列字段手动新建：
 
 ```powershell
-Copy-Item <本仓库>\autogpt-forge-demo\.env.example <本仓库>\autogpt-forge-demo\.env
+notepad <本仓库>\autogpt-forge-demo\.env
 ```
 
 填写 `OPENAI_API_KEY`、`OPENAI_BASE_URL` 和 `SMART_LLM`。`.env` 已被忽略，请勿提交真实密钥。

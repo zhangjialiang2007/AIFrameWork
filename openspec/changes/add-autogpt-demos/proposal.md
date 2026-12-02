@@ -8,7 +8,7 @@
 
 - 新增 `autogpt-platform-demo/`：以官方单容器 Quick Setup 为主、Manual Setup 为可选，提供 Docker 启动说明、模型网关配置示例、示例任务、验证步骤与安全注意事项。
 - 新增 `autogpt-forge-demo/`：基于官方 Classic/Forge 提供最小自定义 Agent 示例，说明 Python 3.12+ / Poetry 前置条件、环境变量模板、示例工具与运行命令，并标注 Classic 不再受支持的风险。
-- 两个示例目录均提供 `.gitignore` 与 `.env.example`，确保密钥、依赖缓存和运行时数据不进入 Git。
+- 两个示例目录均提供 `.gitignore` 与本地 `.env`（仅占位值，已忽略），确保密钥、依赖缓存和运行时数据不进入 Git。
 - 更新根 `README.md`，将 AutoGPT 两个示例纳入项目一览、目录结构与运行说明。
 - 不改动现有 `dsh-demo/` 与 `pi-demo/` 的运行逻辑。
 
@@ -29,6 +29,6 @@
 
 - 新增目录：`autogpt-platform-demo/`、`autogpt-forge-demo/`。
 - 新增前置条件：Docker（Platform）、Python 3.12+ 与 Poetry（Forge）。
-- 新增配置模板：两个示例各自的 `.env.example`；模型密钥只通过本地 `.env` 或 Platform 数据卷管理。
+- 新增本地配置：两个示例各自的 `.env`（仅占位值，已忽略）；模型密钥只通过本地 `.env` 或 Platform 数据卷管理。
 - 文档变更：根 `README.md` 增加两个示例的入口与说明。
 - 兼容性：无破坏性变更；现有示例不受影响。

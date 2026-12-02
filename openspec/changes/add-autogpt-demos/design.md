@@ -30,12 +30,12 @@
 
 2. **Forge 示例只保存本仓库自有代码，不复制上游仓库**
    - 理由：AutoGPT Classic 代码体积大且已不受支持，复制会造成维护与许可证负担。
-   - 做法：示例 README 说明从官方仓库获取 Classic 代码的环境准备步骤，本目录只放最小 Agent 结构、示例工具、`.env.example` 与说明；运行命令沿用官方 CLI/Poetry 入口。
+   - 做法：示例 README 说明从官方仓库获取 Classic 代码的环境准备步骤，本目录只放最小 Agent 结构、示例工具、本地 `.env` 与说明；运行命令沿用官方 CLI/Poetry 入口。
    - 备选：Node/TS 模拟 AutoGPT 循环。未采用，因为用户要的是官方 Classic/Forge 形态。
 
 3. **配置统一采用占位符模板 + 本地忽略**
    - 理由：与现有示例风格一致，降低误提交密钥的概率。
-   - 做法：每个示例提供 `.env.example`；实际 `.env`、日志、容器数据、Python 虚拟环境均通过各目录 `.gitignore` 排除。根 README 提醒提交前执行 `git check-ignore`。
+   - 做法：每个示例提供仅含占位值的本地 `.env`；`.env`、日志、容器数据、Python 虚拟环境均通过各目录 `.gitignore` 排除。根 README 提醒提交前执行 `git check-ignore`。
    - Platform 的模型提供方配置主要通过官方 Web UI / `.env` 完成，示例只给入口与字段说明，不硬编码任何密钥。
 
 4. **风险提示放在 README 前部而非末尾**
@@ -57,4 +57,4 @@
 
 ## Migration Plan
 
-不涉及数据迁移或兼容层。实施时按以下顺序落地：新增两个示例目录及各自 `.gitignore` / `.env.example` / `README.md` → 更新根 `README.md` 索引与运行说明 → 按上述验证策略检查。回滚时删除两个新目录并还原根 `README.md` 即可，不影响现有示例。
+不涉及数据迁移或兼容层。实施时按以下顺序落地：新增两个示例目录及各自 `.gitignore` / `.env` / `README.md` → 更新根 `README.md` 索引与运行说明 → 按上述验证策略检查。回滚时删除两个新目录并还原根 `README.md` 即可，不影响现有示例。

@@ -28,7 +28,7 @@
 
 ## 配置
 
-Node/TS 示例从各自项目根目录的 `.env` 读取配置；AutoGPT 示例提供 `.env.example` 模板，AutoGen 示例直接使用本地 `.env`（已忽略）。请在对应目录按下列字段填写 `.env`：
+Node/TS 示例从各自项目根目录的 `.env` 读取配置；AutoGPT 与 AutoGen 示例均直接使用本地 `.env`（已忽略）。请在对应目录按下列字段填写 `.env`：
 
 ```dotenv
 OPENAI_BASE_URL=https://your-gateway.example.com/v1
@@ -143,11 +143,11 @@ AIFrameWork/
 │   └── data/sessions/     # 运行时生成的会话 JSON（已忽略）
 ├── autogpt-platform-demo/
 │   ├── README.md          # 单容器启动、模型配置、示例任务与安全边界
-│   ├── .env.example       # 占位符配置模板
+│   ├── .env               # 本地配置（已忽略）
 │   └── .gitignore         # 忽略 .env、日志、容器数据目录
 ├── autogpt-forge-demo/
 │   ├── README.md          # Classic 风险提示、环境准备与运行说明
-│   ├── .env.example       # 官方 Classic 字段占位模板
+│   ├── .env               # 本地配置（已忽略）
 │   ├── .gitignore         # 忽略 .env、Python 缓存与运行产物
 │   └── demo_agent/        # 自定义 Forge Agent 与 echo 组件
 ├── autogen-0.2-demo/
@@ -167,7 +167,7 @@ AIFrameWork/
 ## Git 提交说明
 
 - 各子项目均各自维护 `.gitignore`，已忽略 `node_modules/`、`.env*`、`*.log`、Python 缓存及运行时产物。
-- 新增示例时，请参照现有子项目：在项目根目录添加说明、`.gitignore` 和 `.env.example`（如需）。
+- 新增示例时，请参照现有子项目：在项目根目录添加说明、`.gitignore` 和本地 `.env`（如需，须确保被忽略）。
 - 首次提交前建议执行：
 
   ```bash
