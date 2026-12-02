@@ -1,0 +1,3 @@
+# AutoGen 0.2 旧版单体包：固定版本，禁止与 0.4 分层包（autogen-agentchat / autogen-ext / autogen-core）混装
+pyautogen==0.2.35
+python-dotenv==1.0.1

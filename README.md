@@ -10,12 +10,15 @@
 | `pi-demo/` | `@earendil-works/pi-agent-core` / `pi-ai` | `npm run dev`、`npm run server` | 演示模型配置、自定义工具（`echo`）与工具调用链路；Web 版提供会话管理、SSE 流式输出与消息观测 |
 | `autogpt-platform-demo/` | AutoGPT Platform（官方自托管平台） | `docker run ...`（见目录 README） | 单容器启动、健康检查、模型网关配置与示例任务；默认只绑定本机 |
 | `autogpt-forge-demo/` | AutoGPT Classic/Forge（Python Agent 框架） | `poetry run python -m demo_agent` | 自定义 Forge 组件与 Agent，演示 `echo` 工具调用；Classic 已不受官方支持，仅限本地实验 |
+| `autogen-0.2-demo/` | AutoGen 0.2（旧版单体 `pyautogen`） | `python main.py`（独立 `.venv`） | 双 Agent 会话与 `echo` 工具调用；旧版 API，仅用于对照学习 |
+| `autogen-0.4-demo/` | AutoGen 0.4（分层、事件驱动架构） | `python main.py`（独立 `.venv`） | 异步团队会话、模型客户端与终止条件；当前分层架构 |
 
 ## 环境要求
 
 - Node.js 与 npm（建议 Node 20 LTS 及以上）
 - Docker（仅 `autogpt-platform-demo`，官方建议至少 8 GB 内存）
 - Python 3.12+ 与 Poetry（仅 `autogpt-forge-demo`）
+- Python 3.10+（仅 `autogen-0.2-demo` / `autogen-0.4-demo`，两者需各自独立虚拟环境）
 - 可访问的 OpenAI 兼容模型网关（如官方 OpenAI、DeepSeek、Ollama、OneAPI 等）
 - `dsh-demo` 额外要求全局安装 DSH CLI：
 
@@ -25,7 +28,7 @@
 
 ## 配置
 
-Node/TS 示例从各自项目根目录的 `.env` 读取配置；AutoGPT 示例提供各自的 `.env.example` 模板。请在对应目录新建 `.env`：
+Node/TS 示例从各自项目根目录的 `.env` 读取配置；AutoGPT 示例提供 `.env.example` 模板，AutoGen 示例直接使用本地 `.env`（已忽略）。请在对应目录按下列字段填写 `.env`：
 
 ```dotenv
 OPENAI_BASE_URL=https://your-gateway.example.com/v1
@@ -35,9 +38,9 @@ OPENAI_MODEL=your-model-name
 
 | 变量 | 作用 | 备注 |
 | --- | --- | --- |
-| `OPENAI_BASE_URL` | OpenAI 兼容接口的 Base URL | `dsh-demo` 通过 `dsh.patch.yml` 注入；`pi-demo` 直接构造 Provider |
+| `OPENAI_BASE_URL` | OpenAI 兼容接口的 Base URL | `dsh-demo` 通过 `dsh.patch.yml` 注入；`pi-demo` 直接构造 Provider；AutoGen 示例从本地 `.env` 读取 |
 | `OPENAI_API_KEY` | 网关 API Key | 禁止提交到 Git |
-| `OPENAI_MODEL` | 模型名称 | `dsh-demo` 默认 `deepseek-flash`；`pi-demo` 默认 `gpt-4o-mini` |
+| `OPENAI_MODEL` | 模型名称 | `dsh-demo` 默认 `deepseek-flash`；`pi-demo` 默认 `gpt-4o-mini`；AutoGen 示例由本地 `.env` 指定 |
 | `PORT` | Web 服务端口 | `pi-demo` 默认 `3100`；`autogpt-forge-demo` 默认 `8000` |
 | `AUTOGPT_PUBLIC_URL` | Platform 访问地址 | 仅 `autogpt-platform-demo`，需与浏览器地址一致 |
 
@@ -97,6 +100,32 @@ poetry run python -m demo_agent
 
 该示例基于不再受官方支持的 AutoGPT Classic，仅限本地实验；详见 `autogpt-forge-demo/README.md`。
 
+### autogen-0.2-demo
+
+```powershell
+cd autogen-0.2-demo
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+notepad .env                  # 填写本地网关信息（文件已忽略）
+python main.py                # 双 Agent 会话 + echo 工具
+```
+
+AutoGen 0.2 是旧版单体 API，仅用于对照学习；不可与 0.4 分层包装在同一环境。详见 `autogen-0.2-demo/README.md`。
+
+### autogen-0.4-demo
+
+```powershell
+cd autogen-0.4-demo
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+notepad .env                  # 填写本地网关信息（文件已忽略）
+python main.py                # 异步团队会话 + echo 工具 + 终止条件
+```
+
+AutoGen 0.4 采用分层、事件驱动架构，运行入口与 0.2 版不同；需单独建虚拟环境。详见 `autogen-0.4-demo/README.md`。
+
 ## 目录结构
 
 ```text
@@ -116,11 +145,23 @@ AIFrameWork/
 │   ├── README.md          # 单容器启动、模型配置、示例任务与安全边界
 │   ├── .env.example       # 占位符配置模板
 │   └── .gitignore         # 忽略 .env、日志、容器数据目录
-└── autogpt-forge-demo/
-    ├── README.md          # Classic 风险提示、环境准备与运行说明
-    ├── .env.example       # 官方 Classic 字段占位模板
-    ├── .gitignore         # 忽略 .env、Python 缓存与运行产物
-    └── demo_agent/        # 自定义 Forge Agent 与 echo 组件
+├── autogpt-forge-demo/
+│   ├── README.md          # Classic 风险提示、环境准备与运行说明
+│   ├── .env.example       # 官方 Classic 字段占位模板
+│   ├── .gitignore         # 忽略 .env、Python 缓存与运行产物
+│   └── demo_agent/        # 自定义 Forge Agent 与 echo 组件
+├── autogen-0.2-demo/
+│   ├── README.md          # 旧版 API 提示、隔离环境与运行说明
+│   ├── requirements.txt   # 固定 pyautogen==0.2.35
+│   ├── main.py            # 双 Agent 会话 + echo 工具
+│   ├── .env               # 本地网关配置（已忽略）
+│   └── .gitignore         # 忽略 .env、虚拟环境与 Python 缓存
+└── autogen-0.4-demo/
+    ├── README.md          # 分层架构提示、隔离环境与运行说明
+    ├── requirements.txt   # 固定 autogen-agentchat / autogen-ext 0.4.6
+    ├── main.py            # 异步团队会话 + echo 工具 + 终止条件
+    ├── .env               # 本地网关配置（已忽略）
+    └── .gitignore         # 忽略 .env、虚拟环境与 Python 缓存
 ```
 
 ## Git 提交说明
@@ -131,5 +172,5 @@ AIFrameWork/
 
   ```bash
   git status --short
-  git check-ignore -v dsh-demo/.env pi-demo/.env pi-demo/server.out.log pi-demo/.playwright-cli/console-2026-11-24T08-07-47-034Z.log autogpt-platform-demo/.env autogpt-forge-demo/.env
+  git check-ignore -v dsh-demo/.env pi-demo/.env pi-demo/server.out.log pi-demo/.playwright-cli/console-2026-11-24T08-07-47-034Z.log autogpt-platform-demo/.env autogpt-forge-demo/.env autogen-0.2-demo/.env autogen-0.4-demo/.env
   ```
